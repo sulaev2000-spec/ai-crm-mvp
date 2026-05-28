@@ -86,6 +86,7 @@ export async function POST(req: NextRequest) {
             text,
             timestamp: Date.now(),
             direction: 'incoming',
+            senderType: 'client',
           });
 
           const aiReply = await generateAiReply(text);
@@ -99,6 +100,7 @@ export async function POST(req: NextRequest) {
             text: aiReply,
             timestamp: Date.now(),
             direction: 'outgoing',
+            senderType: 'ai',
           });
 
           console.log('Saved incoming message:', text);
